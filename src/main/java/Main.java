@@ -1,6 +1,11 @@
-import java.util.Scanner;
+import java.util.*; 
+import java.io.File;
 
 public class Main {
+
+    private static Set<String> builtInCommands=new HashSet<>(Arrays.asList("echo","type","exit"));
+
+    
     public static void main(String[] args) throws Exception {
         // TODO: Uncomment the code below to pass the first stage
         while(true){
@@ -8,19 +13,21 @@ public class Main {
         Scanner scanner=new Scanner(System.in);
         String input=scanner.nextLine();
         if(input.equals("exit")){break;}
-        else if(input.split(" ")[0].equals("echo")){
+        
+        String[] splitWords=input.split(" ");
+        if(splitWords[0].equals("echo")){
             String echoOutput=input.substring(5);
             System.out.println(echoOutput);
         } 
-        else if(input.split(" ")[0].equals("type"))
+        else if(splitWords[0].equals("type"))
         {
-            String typeOutput=input.substring(5);
-            if(input.split(" ")[1].equals("echo")||input.split(" ")[1].equals("type")||input.split(" ")[1].equals("exit"))
+
+            if(builtInCommands.contains(splitWords[1]))
             {
-                System.out.println(input.split(" ")[1]+" is a shell builtin");
+                System.out.println(splitWords[1]+" is a shell builtin");
             }
             else{
-                System.out.println(input.split(" ")[1]+": not found");
+                type(splitWords[1]);
             }
         }
         else{
@@ -28,4 +35,18 @@ public class Main {
     
 }
 }
+
+  public static void type(String command) {
+        String pathEnv = System.getenv("PATH");
+        String[] paths = pathEnv.split(System.getProperty("path.separator"));
+
+        for (String path : paths) {
+            File file = new File(path, command);
+            if (file.exists() && file.canExecute()) {
+                System.out.println(command + " is " + file.getAbsolutePath());
+                return;
+            }
+        }
+        System.out.println(command + ": not found");
+    }
 }
