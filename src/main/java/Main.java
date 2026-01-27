@@ -31,7 +31,8 @@ public class Main {
             }
         }
         else{
-        System.out.println(input+": command not found");}
+        Externalcommands cmd=new Externalcommands(input);
+        cmd.execute();}
     
 }
 }
@@ -50,3 +51,4 @@ public class Main {
         System.out.println(command + ": not found");
     }
 }
+
