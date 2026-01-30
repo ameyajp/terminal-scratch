@@ -46,7 +46,12 @@ public class CD {
     public void changeDirectory() {
         if (this.path.startsWith("/")) {
             changeDirectoryAbsolute();
-        } else {
+        } 
+        else if(this.path.equals("~")){
+            String userHome = System.getProperty("user.home");
+            System.setProperty("user.dir", userHome);
+        }
+        else {
             changeDirectoryRelative();  }
     }
 }
