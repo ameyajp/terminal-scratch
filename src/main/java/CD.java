@@ -48,7 +48,7 @@ public class CD {
             changeDirectoryAbsolute();
         } 
         else if(this.path.equals("~")){
-            String userHome = System.getProperty("user.home");
+            String userHome = System.getenv("HOME");
             System.setProperty("user.dir", userHome);
         }
         else {
