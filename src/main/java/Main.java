@@ -34,6 +34,10 @@ public class Main {
             String currentDirectory = System.getProperty("user.dir");
             System.out.println(currentDirectory);
         }
+        else if(splitWords[0].equals("cd")){
+        CD cmd=new CD(input);
+        cmd.changeDirectory();
+        }
         else{
         Externalcommands cmd=new Externalcommands(input);
         cmd.execute();}
