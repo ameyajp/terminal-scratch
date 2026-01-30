@@ -3,7 +3,7 @@ import java.io.File;
 
 public class Main {
 
-    private static Set<String> builtInCommands=new HashSet<>(Arrays.asList("echo","type","exit"));
+    private static Set<String> builtInCommands=new HashSet<>(Arrays.asList("echo","type","exit","pwd"));
 
     
     public static void main(String[] args) throws Exception {
@@ -29,6 +29,10 @@ public class Main {
             else{
                 type(splitWords[1]);
             }
+        }
+        else if(splitWords[0].equals("pwd")){
+            String currentDirectory = System.getProperty("user.dir");
+            System.out.println(currentDirectory);
         }
         else{
         Externalcommands cmd=new Externalcommands(input);
