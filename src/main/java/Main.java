@@ -20,13 +20,20 @@ public class Main {
             Integer i=0;
             String result="";
             while(i<echoOutput.length()){
-                if(echoOutput.charAt(i)=='\'')
+                if(echoOutput.charAt(i)=='\''||echoOutput.charAt(i)=='"')
                 {
                     i++;
-                    while(i<echoOutput.length() && echoOutput.charAt(i)!='\''){
+                    if(echoOutput.charAt(i-1)=='"'){
+                        while((i<echoOutput.length() && echoOutput.charAt(i)!='"')){
+                            result+=echoOutput.charAt(i);
+                            i++;
+                        }
+                    }
+                    else if(echoOutput.charAt(i-1)=='\''){
+                    while((i<echoOutput.length() && echoOutput.charAt(i)!='\'')){
                         result+=echoOutput.charAt(i);
                         i++;
-                    }
+                    }}
 
                 }
                 else{
