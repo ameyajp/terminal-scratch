@@ -14,11 +14,12 @@ public class Externalcommands {
     public void execute() throws Exception{
         String pathEnv = System.getenv("PATH");
         String[] paths = pathEnv.split(System.getProperty("path.separator"));
-
+        List<String> tokens = Shelltokenizer.tokenize(fullCommand);
+        String[] splitWords = tokens.toArray(new String[0]);
         for (String path : paths) {
-            File file = new File(path, fullCommand.split(" ")[0]);
+            File file = new File(path, splitWords[0]);
             if (file.exists() && file.canExecute()) {
-                String[] splitWords=fullCommand.split(" ");
+                
                 ProcessBuilder processBuilder = new ProcessBuilder(splitWords);
                 Process p = processBuilder.start();
                 BufferedReader br = new BufferedReader(
@@ -32,7 +33,7 @@ public class Externalcommands {
            return;
             }
         }
-        System.out.println(fullCommand.split(" ")[0] + ": not found");
+        System.out.println(splitWords[0] + ": not found");
     }
 
 }
