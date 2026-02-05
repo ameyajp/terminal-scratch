@@ -43,18 +43,10 @@ class Cat{
         }
         return result.toString();
     }
-    
+
    public void catFile() {
-    List<String> tokens = new ArrayList<>();
-
-    Matcher m = Pattern.compile("([^\\s\"']+|\"[^\"]*\"|'[^']*')\\s*").matcher(input);
-
-    while (m.find()) {
-        String token = m.group(1).replaceAll("^['\"]|['\"]$", "");
-        token=processEscapes(token);
-        tokens.add(token);
-    }
-
+    List<String> tokens = Shelltokenizer.tokenize(input);
+    
     String[] splitWords = tokens.toArray(new String[0]);
 
     try {
