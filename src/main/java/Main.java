@@ -42,11 +42,18 @@ public class Main {
                             result+=' ';
                             
                         }
+                        
                         else{
                             i++;
                             continue;
                         }
-                    }
+                    }else if(echoOutput.charAt(i)=='\\')
+                        {
+                            i++;
+                            if(i<echoOutput.length()){
+                                result+=echoOutput.charAt(i);
+                            }
+                        }
                     else{
                         result+=echoOutput.charAt(i);
                     }

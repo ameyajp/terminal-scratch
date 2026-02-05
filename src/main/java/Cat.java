@@ -10,14 +10,49 @@ class Cat{
     public Cat(String input){
         this.input=input;
     }
-
+    
+    public String processEscapes(String token) {
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < token.length(); i++) {
+            char c = token.charAt(i);
+            if (c == '\\' && i + 1 < token.length()) {
+                char nextChar = token.charAt(i + 1);
+                switch (nextChar) {
+                    case 'n':
+                        result.append('\n');
+                        break;
+                    case 't':
+                        result.append('\t');
+                        break;
+                    case '\\':
+                        result.append('\\');
+                        break;
+                    case '"':
+                        result.append('"');
+                        break;
+                    case '\'':
+                        result.append('\'');
+                        break;
+                    default:
+                        result.append(nextChar); // If it's an unrecognized escape, just add the next character
+                }
+                i++; // Skip the next character since it's part of the escape sequence
+            } else {
+                result.append(c);
+            }
+        }
+        return result.toString();
+    }
+    
    public void catFile() {
     List<String> tokens = new ArrayList<>();
 
     Matcher m = Pattern.compile("([^\\s\"']+|\"[^\"]*\"|'[^']*')\\s*").matcher(input);
 
     while (m.find()) {
-        tokens.add(m.group(1).replaceAll("^['\"]|['\"]$", ""));
+        String token = m.group(1).replaceAll("^['\"]|['\"]$", "");
+        token=processEscapes(token);
+        tokens.add(token);
     }
 
     String[] splitWords = tokens.toArray(new String[0]);
