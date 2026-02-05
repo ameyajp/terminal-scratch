@@ -17,7 +17,36 @@ public class Main {
         String[] splitWords=input.split(" ");
         if(splitWords[0].equals("echo")){
             String echoOutput=input.substring(5);
-            System.out.println(echoOutput);
+            Integer i=0;
+            String result="";
+            while(i<echoOutput.length()){
+                if(echoOutput.charAt(i)=='\'')
+                {
+                    i++;
+                    while(i<echoOutput.length() && echoOutput.charAt(i)!='\''){
+                        result+=echoOutput.charAt(i);
+                        i++;
+                    }
+
+                }
+                else{
+                    if(echoOutput.charAt(i)==' '){
+                        if(result.length()>0&& result.charAt(result.length()-1)!=' '){
+                            result+=' ';
+                            
+                        }
+                        else{
+                            i++;
+                            continue;
+                        }
+                    }
+                    else{
+                        result+=echoOutput.charAt(i);
+                    }
+                }
+                i++;
+            }
+            System.out.println(result);
         } 
         else if(splitWords[0].equals("type"))
         {
@@ -37,6 +66,10 @@ public class Main {
         else if(splitWords[0].equals("cd")){
         CD cmd=new CD(input);
         cmd.changeDirectory();
+        }
+        else if(splitWords[0].equals("cat")){
+         Cat cmd=new Cat(input);
+         cmd.catFile();
         }
         else{
         Externalcommands cmd=new Externalcommands(input);
