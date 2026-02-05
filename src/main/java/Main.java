@@ -19,44 +19,11 @@ public class Main {
             String echoOutput=input.substring(5);
             Integer i=0;
             String result="";
-            while(i<echoOutput.length()){
-                if(echoOutput.charAt(i)=='\''||echoOutput.charAt(i)=='"')
-                {
-                    i++;
-                    if(echoOutput.charAt(i-1)=='"'){
-                        while((i<echoOutput.length() && echoOutput.charAt(i)!='"')){
-                            result+=echoOutput.charAt(i);
-                            i++;
-                        }
-                    }
-                    else if(echoOutput.charAt(i-1)=='\''){
-                    while((i<echoOutput.length() && echoOutput.charAt(i)!='\'')){
-                        result+=echoOutput.charAt(i);
-                        i++;
-                    }}
-
-                }
-                else{
-                    if(echoOutput.charAt(i)==' '){
-                        if(result.length()>0&& result.charAt(result.length()-1)!=' '){
-                            result+=' ';
-                            
-                        }
-                        
-                        else{
-                            i++;
-                            continue;
-                        }
-                    }else if(echoOutput.charAt(i)=='\\')
-                        {
-                            i++;
-                            if(i<echoOutput.length()){
-                                result+=echoOutput.charAt(i);
-                            }
-                        }
-                    else{
-                        result+=echoOutput.charAt(i);
-                    }
+            List<String> tokens=Shelltokenizer.tokenize(echoOutput);
+            for(String token:tokens){
+                result+=token;
+                if(i!=tokens.size()-1){
+                    result+=" ";
                 }
                 i++;
             }

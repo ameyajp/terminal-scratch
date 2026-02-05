@@ -15,7 +15,7 @@ class Shelltokenizer {
                 currentToken.append(input.charAt(i));
                 escaping=false;
             }
-            else if(input.charAt(i)=='\\' && !inSingleQuotes && !inDoubleQuotes){
+            else if(input.charAt(i)=='\\' && !inSingleQuotes){
                 escaping=true;
             }
             else if(input.charAt(i)=='"' && !inSingleQuotes){
