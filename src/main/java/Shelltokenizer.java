@@ -15,9 +15,40 @@ class Shelltokenizer {
                 currentToken.append(input.charAt(i));
                 escaping=false;
             }
-            else if(input.charAt(i)=='\\' && !inSingleQuotes && !inDoubleQuotes){
-                escaping=true;
+            else if (input.charAt(i) == '\\') {
+
+    // SINGLE QUOTES → backslash is literal
+    if (inSingleQuotes) {
+        currentToken.append('\\');
+        continue;
+    }
+
+    // DOUBLE QUOTES → special rules
+    if (inDoubleQuotes) {
+        if (i + 1 < input.length()) {
+            char next = input.charAt(i + 1);
+
+            // Only escape these
+            if (next == '\\' || next == '"' || next == '$' || next == '`') {
+                currentToken.append(next);
+                i++;
+                continue;
+            } else {
+                // Backslash stays
+                currentToken.append('\\');
+                continue;
             }
+        }
+    }
+
+    // OUTSIDE QUOTES → escape everything
+    if (i + 1 < input.length()) {
+        currentToken.append(input.charAt(i + 1));
+        i++;
+        continue;
+    }
+}
+
             else if(input.charAt(i)=='"' && !inSingleQuotes){
                 inDoubleQuotes = !inDoubleQuotes;
             }
