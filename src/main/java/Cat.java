@@ -1,9 +1,8 @@
-import java.util.*; 
-import java.io.File;
 import java.io.BufferedReader;
-import java.io.IOException; // You will likely need this for exception handling
-import java.io.InputStreamReader; 
-import java.util.regex.*;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.List; // You will likely need this for exception handling
 
 class Cat{
     String input;
@@ -44,32 +43,50 @@ class Cat{
         return result.toString();
     }
 
-   public void catFile() {
+   public String catFile() {
     List<String> tokens = Shelltokenizer.tokenize(input);
     
     String[] splitWords = tokens.toArray(new String[0]);
 
     try {
-        ProcessBuilder processBuilder = new ProcessBuilder(splitWords);
-        processBuilder.redirectErrorStream(true);
+        // ProcessBuilder processBuilder = new ProcessBuilder(splitWords);
+        // processBuilder.redirectErrorStream(true);
 
-        Process p = processBuilder.start();
+        // Process p = processBuilder.start();
 
-        BufferedReader br = new BufferedReader(
-                new InputStreamReader(p.getInputStream()));
+        // BufferedReader br = new BufferedReader(
+        //         new InputStreamReader(p.getInputStream()));
+         StringBuilder result = new StringBuilder();
+        for(int i=1;i<splitWords.length;i++){
+            
+        
+        File file = new File(splitWords[i]);
+        if (!file.exists()) {   
+            System.out.println("cat: " + splitWords[i] + ": No such file or directory");
+            return result.toString();
+        }   
+            BufferedReader br = new BufferedReader(new InputStreamReader(new java.io.FileInputStream(file)));
 
-        StringBuilder result = new StringBuilder();
+       
 
-        String line;
-        while ((line = br.readLine()) != null) {
-            result.append(line).append("\n");
+        String line;boolean first = true;
+
+             while ((line = br.readLine()) != null) {
+                 if (!first) {
+                      result.append("\n");
+                }
+                  result.append(line);
+                  first = false;
+             }
+             br.close();
         }
 
-        System.out.print(result);
+        return result.toString();
 
     } catch (IOException e) {
         System.out.println("cat: " + splitWords[1] + ": No such file or directory");
     }
+    return "";
 }
 
     

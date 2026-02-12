@@ -11,7 +11,7 @@ public class Externalcommands {
         this.fullCommand=input;
     }
 
-    public void execute() throws Exception{
+    public String execute() throws Exception{
         String pathEnv = System.getenv("PATH");
         String[] paths = pathEnv.split(System.getProperty("path.separator"));
         List<String> tokens = Shelltokenizer.tokenize(fullCommand);
@@ -27,13 +27,16 @@ public class Externalcommands {
       );
 
            String line;
+           List<String> lines=new ArrayList<>();
           while ((line = br.readLine()) != null) {
-              System.out.println(line);
+              lines.add(line);
            }
-           return;
+           String[] lineArray=lines.toArray(new String[0]);
+           return String.join("\n",lineArray);
             }
         }
         System.out.println(splitWords[0] + ": not found");
+        return "";
     }
 
 }

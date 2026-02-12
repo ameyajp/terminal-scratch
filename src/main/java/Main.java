@@ -1,9 +1,7 @@
-import java.util.*; 
-import java.io.File;
+import java.util.Scanner;
+
 
 public class Main {
-
-    private static Set<String> builtInCommands=new HashSet<>(Arrays.asList("echo","type","exit","pwd"));
 
     
     public static void main(String[] args) throws Exception {
@@ -14,63 +12,14 @@ public class Main {
         String input=scanner.nextLine();
         if(input.equals("exit")){break;}
         
-        String[] splitWords=input.split(" ");
-        if(splitWords[0].equals("echo")){
-            String echoOutput=input.substring(5);
-            Integer i=0;
-            String result="";
-            List<String> tokens=Shelltokenizer.tokenize(echoOutput);
-            for(String token:tokens){
-                result+=token;
-                if(i!=tokens.size()-1){
-                    result+=" ";
-                }
-                i++;
-            }
-            System.out.println(result);
-        } 
-        else if(splitWords[0].equals("type"))
-        {
+        Decision dc=new Decision(input);
+        String result=dc.exec();
+        if(!result.isEmpty()){
+        System.out.println(result);
 
-            if(builtInCommands.contains(splitWords[1]))
-            {
-                System.out.println(splitWords[1]+" is a shell builtin");
-            }
-            else{
-                type(splitWords[1]);
-            }
-        }
-        else if(splitWords[0].equals("pwd")){
-            String currentDirectory = System.getProperty("user.dir");
-            System.out.println(currentDirectory);
-        }
-        else if(splitWords[0].equals("cd")){
-        CD cmd=new CD(input);
-        cmd.changeDirectory();
-        }
-        else if(splitWords[0].equals("cat")){
-         Cat cmd=new Cat(input);
-         cmd.catFile();
-        }
-        else{
-        Externalcommands cmd=new Externalcommands(input);
-        cmd.execute();}
-    
-}
+       }
 }
 
-  public static void type(String command) {
-        String pathEnv = System.getenv("PATH");
-        String[] paths = pathEnv.split(System.getProperty("path.separator"));
-
-        for (String path : paths) {
-            File file = new File(path, command);
-            if (file.exists() && file.canExecute()) {
-                System.out.println(command + " is " + file.getAbsolutePath());
-                return;
-            }
-        }
-        System.out.println(command + ": not found");
-    }
+}
 }
 
